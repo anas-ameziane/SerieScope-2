@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Service des séries : seule couche qui parle à l'API.
 // Chaque fonction renvoie les données utiles ou lève une erreur normalisée (voir api.js).
 
@@ -66,3 +67,17 @@ export async function remove(id) {
         throw normaliserErreur(error);
     }
 }
+=======
+
+import api from "./api.js";
+
+export async function getAll() {
+    const response = await api.get("/series");
+    return response.data;
+}
+
+export async function ajouter(nouvelleSerie) {
+    const response = await api.post("/series", nouvelleSerie);
+    return response.data;
+}
+>>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
