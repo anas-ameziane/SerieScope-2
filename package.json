@@ -1,0 +1,16 @@
+{
+  "name": "seriescope",
+  "version": "2.0.0",
+  "description": "Catalogue de séries TV : recherche, filtres et CRUD avec l'API SérieScope",
+  "scripts": {
+    "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css",
+    "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch"
+  },
+  "keywords": [],
+  "author": "Anas Ameziane",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

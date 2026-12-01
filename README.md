@@ -1,0 +1,122 @@
+# SérieScope
+
+Application web de gestion d'un catalogue de séries TV pour une médiathèque : affichage, recherche, filtres, ajout, modification et suppression. Toutes les données sont enregistrées côté serveur grâce à l'API SérieScope.
+
+Réalisée en JavaScript natif (modules ES), Axios et Tailwind CSS.
+
+## Fonctionnalités
+
+- **Catalogue** : les séries sont chargées depuis l'API et affichées en cartes (affiche, titre, langue, genres, résumé).
+- **Recherche et filtres côté serveur** : le nom, le genre et la langue se combinent et sont envoyés en paramètres d'URL à `GET /series`. La recherche attend 300 ms après la dernière frappe et annule la requête précédente.
+- **Listes de genres et de langues** sans doublons, mises à jour après chaque ajout, modification ou suppression.
+- **Ajout** : validation côté front, puis `POST /series`. Les erreurs 400 du serveur s'affichent près du champ concerné. Le bouton est désactivé pendant l'envoi.
+- **Modification** : le bouton « Modifier » charge la série avec `GET /series/:id`, préremplit le formulaire, puis envoie `PATCH /series/:id`.
+- **Suppression** : confirmation dans une modale accessible qui cite le titre, puis `DELETE /series/:id`.
+- **Gestion des erreurs** : les erreurs HTTP (400, 404, 409, 500), réseau et timeout ont chacune leur message.
+- **Persistance navigateur** : les critères de recherche et de filtre sont restaurés au rechargement de la page.
+- **Accessibilité** : lien d'évitement, champs étiquetés, boutons de carte nommés d'après la série, formulaire et modale utilisables au clavier.
+- **Responsive** : une colonne sur mobile, deux sur tablette, trois sur ordinateur.
+
+## Technologies
+
+| Rôle | Outil |
+| --- | --- |
+| Structure | HTML5 |
+| Styles | Tailwind CSS v4 (compilé dans `css/output.css`) |
+| Logique | JavaScript natif, modules ES |
+| HTTP | Axios 1.6 (CDN) |
+| Icônes | Font Awesome 6.4 (CDN) |
+| Persistance des critères | LocalStorage |
+
+## Lancer le projet
+
+Aucune compilation n'est nécessaire, mais la page doit être servie en HTTP : les navigateurs bloquent les modules ES ouverts directement depuis le disque (`file://`).
+
+```bash
+git clone https://github.com/anas-ameziane/SerieScope-2.git
+cd SerieScope-2
+npx serve .
+```
+
+Ouvrez ensuite l'adresse affichée par le serveur. L'extension « Live Server » de VS Code fonctionne aussi.
+
+### Modifier les styles
+
+Seulement si vous ajoutez ou changez des classes Tailwind :
+
+```bash
+npm install
+npm run build:css    # compile une fois
+npm run watch:css    # recompile à chaque modification
+```
+
+## Architecture
+
+```
+src/
+├── services/
+│   ├── api.js            Instance Axios unique + normalisation des erreurs
+│   └── serieService.js   getAll, getById, create, update, remove
+├── data/
+│   └── store.js          state.series, critères actifs + LocalStorage
+├── ui/
+│   ├── cards.js          Rendu des cartes, total, état vide, message de chargement
+│   ├── form.js           Formulaire d'ajout et d'édition, validation
+│   ├── filters.js        Lecture et écriture des champs de recherche et de filtre
+│   └── notify.js         Notifications et modale de confirmation
+└── main.js               Point d'entrée : écouteurs d'événements
+```
+
+Le trajet d'une donnée est toujours le même : **instance Axios → service → état → rendu**.
+
+1. `main.js` écoute un événement (frappe, clic, envoi du formulaire).
+2. Il appelle une fonction de `serieService.js`, seule couche qui parle à l'API.
+3. La réponse est rangée dans `store.js`.
+4. `cards.js` et `filters.js` redessinent l'interface à partir de l'état.
+
+Après chaque ajout, modification ou suppression, le catalogue est rechargé depuis le serveur : l'affichage correspond toujours aux données du serveur.
+
+## API
+
+| Réglage | Valeur |
+| --- | --- |
+| URL de base | `https://seriescope-api.vercel.app/api` |
+| Timeout | 8 secondes |
+| En-tête | `X-Learner: a.ameziane` |
+
+| Méthode | Route | Utilisation |
+| --- | --- | --- |
+| `GET` | `/series?name=&genre=&language=` | Lister, rechercher, filtrer |
+| `GET` | `/series/:id` | Préremplir le formulaire d'édition |
+| `POST` | `/series` | Créer une série |
+| `PATCH` | `/series/:id` | Modifier une série |
+| `DELETE` | `/series/:id` | Supprimer une série |
+
+Documentation de l'API : <https://seriescope-api.vercel.app/docs/>
+
+## Choix techniques
+
+**PATCH plutôt que PUT.** Le formulaire ne gère que le nom, la langue, les genres et le résumé. `PUT` remplace toute la fiche : il effacerait l'image, la note, les dates et le site officiel. `PATCH` ne modifie que les champs envoyés.
+
+**Les séries restent sur le serveur.** Le LocalStorage est propre à un navigateur : une série enregistrée dedans serait invisible depuis un autre poste de la médiathèque, et les fiches pourraient diverger d'un poste à l'autre. Le serveur est la seule source de vérité. Le LocalStorage ne garde que les critères de recherche, qui sont une préférence personnelle.
+
+**Recherche côté serveur.** Le filtrage est fait par l'API et non dans le navigateur. Les listes de genres et de langues sont calculées à partir d'une requête sans paramètre, pour rester complètes même quand un filtre est actif.
+
+**Résumé affiché en texte.** Les cartes utilisent `textContent` et jamais `innerHTML` : un texte saisi par un utilisateur ne peut pas injecter de HTML dans la page.
+
+## Gestion des erreurs
+
+Chaque fonction du service utilise `try/catch` et renvoie une erreur normalisée (`normaliserErreur` dans `api.js`).
+
+| Cas | Détection | Message |
+| --- | --- | --- |
+| 400 | `error.response.status` | Messages de `details` près des champs |
+| 404 | `error.response.status` | « Cette série n'existe plus. » |
+| 409 | `error.response.status` | Message du serveur (limite de 200 séries) |
+| 500, 503 | `error.response.status` | « Le serveur rencontre un problème. » |
+| Réseau | pas de `error.response` | « Connexion impossible. » |
+| Timeout | `error.code === "ECONNABORTED"` | « Le serveur met trop de temps à répondre. » |
+
+## Auteur
+
+Anas Ameziane ([@anas-ameziane](https://github.com/anas-ameziane))
