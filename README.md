@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # SérieScope
 
 Application web de gestion d'un catalogue de séries TV pour une médiathèque : affichage, recherche, filtres, ajout, modification et suppression. Toutes les données sont enregistrées côté serveur grâce à l'API SérieScope.
@@ -240,4 +240,4 @@ These settings live in `src/services/api.js`.
 ## Author
 
 Anas Ameziane ([@anas-ameziane](https://github.com/anas-ameziane))
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
+
