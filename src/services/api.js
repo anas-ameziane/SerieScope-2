@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 // Instance Axios unique : tous les appels HTTP de l'application passent par elle.
 // `axios` est chargé par le CDN dans index.html.
-=======
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
 
 const api = axios.create({
     baseURL: "https://seriescope-api.vercel.app/api",
@@ -12,7 +9,6 @@ const api = axios.create({
     }
 });
 
-<<<<<<< HEAD
 /**
  * Transforme une erreur Axios en erreur lisible par l'interface.
  * L'erreur renvoyée porte :
@@ -70,6 +66,4 @@ export function normaliserErreur(error) {
     return erreur;
 }
 
-=======
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
 export default api;

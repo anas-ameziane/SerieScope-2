@@ -1,6 +1,5 @@
 {
   "name": "seriescope",
-<<<<<<< HEAD
   "version": "2.0.0",
   "description": "Catalogue de séries TV : recherche, filtres et CRUD avec l'API SérieScope",
   "scripts": {
@@ -10,18 +9,6 @@
   "keywords": [],
   "author": "Anas Ameziane",
   "license": "ISC",
-=======
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"

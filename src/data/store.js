@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // État de l'application.
 // Les séries viennent toujours du serveur : elles ne sont jamais enregistrées dans le navigateur.
 // Seuls les critères de recherche et de filtre sont mémorisés dans le LocalStorage.
@@ -16,23 +15,12 @@ export const state = {
     genres: [],   // tous les genres du catalogue, sans doublons
     langues: [],  // toutes les langues du catalogue, sans doublons
     criteres: { ...CRITERES_VIDES }
-=======
-
-export const state = {
-    series: [],
-    activeFilters: {
-        search: "",
-        genre: "",
-        langue: ""
-    }
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
 };
 
 export function setSeries(series) {
     state.series = series;
 }
 
-<<<<<<< HEAD
 export function trouverSerie(id) {
     return state.series.find(serie => serie.id === id) || null;
 }
@@ -96,22 +84,4 @@ export function restaurerCriteres() {
 export function criteresActifs() {
     const { name, genre, language } = state.criteres;
     return Boolean(name || genre || language);
-=======
-export function addSerie(serie) {
-    state.series.unshift(serie);
-    saveLocalSeries();
-}
-
-export function getLocalSeries() {
-    return JSON.parse(localStorage.getItem("localSeries")) || [];
-}
-
-export function saveLocalSeries() {
-    const localSeries = state.series.filter(serie => serie.isLocal);
-
-    localStorage.setItem(
-        "localSeries",
-        JSON.stringify(localSeries)
-    );
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
 }

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // Notifications de succès et d'erreur, et modale de confirmation.
 
 const DUREE_AFFICHAGE = 5000;
@@ -67,9 +66,4 @@ export function confirmer({ titre, message, libelle = "Confirmer" }) {
         // Le focus part sur « Annuler » : une validation par erreur ne supprime rien.
         boutonAnnuler.focus();
     });
-=======
-
-export function notify(message) {
-    alert(message);
->>>>>>> eb1a08dbf6b25b4ab87c69f4fa14dfc008b89dc0
 }
